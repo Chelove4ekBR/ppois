@@ -7,11 +7,12 @@
 | 1   | C++      | [Set](./lab1/Set), [Matrix](./lab1/Matrix)              | Doxygen, [Documentation](#documentation) |
 | 2   | C++      | [TravelCompany](./lab2)                                  | Doxygen, [Documentation](#documentation) |
 | 3   | C++      | [Computer](./lab3)                                  | Doxygen, [Documentation](#documentation) |
+| 4   | C++      | [Sorting](./lab4/Sorting), [Graph](./lab4/Graph)        | Doxygen, [Documentation](#documentation) |
 
 Each project has the same layout:
 
 ```
-include/   class declarations (.h)
+include/   class/template declarations (.h/.hpp/.tpp)
 src/       class implementation (.cpp)
 cli/       console menu (main.cpp)
 tests/     unit tests (Catch2)
@@ -35,10 +36,11 @@ cmake -B build
 cmake --build build
 ```
 
-Code coverage (the CI requires at least 90% of lines in `src/`):
+Code coverage (the CI requires at least 90% of lines in `src/`, and `include/` for template-based Lab 4):
 
 ```bash
 gcovr --root . --filter 'src/'
+gcovr --root . --filter 'src/' --filter 'include/'
 ```
 
 ## Documentation
