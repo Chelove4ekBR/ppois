@@ -1,0 +1,125 @@
+name: Lab 4 CI/CD
+
+on:
+  push:
+    paths:
+      - 'lab4/**'
+      - '.github/workflows/lab4.yml'
+
+
+permissions:
+  contents: write
+
+
+jobs:
+  test:
+    name: Build, test, coverage and lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y g++ catch2 gcovr cppcheck cmake
+
+      - name: Lint
+        run: |
+          cppcheck \
+            --enable=warning,performance,portability \
+            --inline-suppr \
+            --suppress=missingIncludeSystem \
+            --suppress=normalCheckLevelMaxBranches \
+            --error-exitcode=1 \
+            -I lab4/Sorting/include \
+            -I lab4/Graph/include \
+            lab4/Sorting/src lab4/Graph/src
+
+
+      - name: Configure Graph
+        run: |
+          cmake \
+            -S lab4/Graph \
+            -B lab4/Graph/build \
+            -DCMAKE_EXE_LINKER_FLAGS="-static"
+
+      - name: Build Graph
+        run: cmake --build lab4/Graph/build
+
+      - name: Test Graph
+        run: ./lab4/Graph/build/graph_tests
+
+      - name: Coverage Graph
+        working-directory: lab4/Graph
+        run: |
+          gcovr --root . --filter 'src/' --filter 'include/' --fail-under-line 90
+
+
+      - name: Configure Sorting
+        run: |
+          cmake \
+            -S lab4/Sorting \
+            -B lab4/Sorting/build \
+            -DCMAKE_EXE_LINKER_FLAGS="-static"
+
+      - name: Build Sorting
+        run: cmake --build lab4/Sorting/build
+
+      - name: Test Sorting
+        run: ./lab4/Sorting/build/sorting_tests
+
+      - name: Coverage Sorting
+        working-directory: lab4/Sorting
+        run: |
+          gcovr --root . --filter 'src/' --filter 'include/' --fail-under-line 90
+
+
+      - name: Prepare release files
+        run: |
+          mkdir -p release
+
+          cp lab4/Graph/build/graph_cli \
+             release/graph
+
+          cp lab4/Sorting/build/sorting_cli \
+             release/sorting
+
+      - name: Create archive
+        run: |
+          tar -czf lab4-linux.tar.gz -C release .
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab4-linux
+          path: lab4-linux.tar.gz
+
+
+
+  release:
+    name: Create GitHub Release
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: lab4-linux
+          path: release
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: lab4-${{ github.run_number }}
+          name: Lab 4 ${{ github.run_number }}
+          generate_release_notes: true
+          files: release/lab4-linux.tar.gz
