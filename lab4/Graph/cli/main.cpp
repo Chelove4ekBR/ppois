@@ -64,9 +64,7 @@ namespace
     {
         std::cout << "\n"
                   << graph << "\n";
-        std::cout << "Пустой: " << (graph.empty() ? "Да" : "Нет")
-                  << " | Вершин: " << graph.vertex_count()
-                  << " | Рёбер: " << graph.edge_count() << "\n";
+        std::cout << "Пустой: " << (graph.empty() ? "Да" : "Нет") << "\n";
     }
 
     void handle_add_vertex(GraphCliState &state)
@@ -128,16 +126,16 @@ namespace
             std::cout << "Вершина '" << vertex << "' отсутствует.\n";
             return;
         }
-        std::cout << "out_degree=" << state.primary_graph.out_degree(vertex)
-                  << ", in_degree=" << state.primary_graph.in_degree(vertex)
-                  << ", vertex_degree=" << state.primary_graph.vertex_degree(vertex) << "\n";
+        std::cout << "Исходящая степень: " << state.primary_graph.out_degree(vertex)
+                  << ", входящая степень: " << state.primary_graph.in_degree(vertex)
+                  << ", степень вершины: " << state.primary_graph.vertex_degree(vertex) << "\n";
 
         const std::string target = prompt_line("Вторая вершина для проверки ребра (Enter — пропуск)");
         if (!target.empty())
         {
             if (state.primary_graph.has_edge(vertex, target))
             {
-                std::cout << "Ребро существует, edge_degree="
+                std::cout << "Ребро существует, степень ребра: "
                           << state.primary_graph.edge_degree(vertex, target) << "\n";
             }
             else
@@ -197,10 +195,10 @@ namespace
 
     void handle_compare_and_copy(GraphCliState &state)
     {
-        std::cout << "A == B: " << (state.primary_graph == state.secondary_graph)
-                  << " | A != B: " << (state.primary_graph != state.secondary_graph)
-                  << " | A < B: " << (state.primary_graph < state.secondary_graph)
-                  << " | A > B: " << (state.primary_graph > state.secondary_graph) << "\n";
+        std::cout << "A == B: " << (state.primary_graph == state.secondary_graph ? "Да" : "Нет")
+                  << " | A != B: " << (state.primary_graph != state.secondary_graph ? "Да" : "Нет")
+                  << " | A < B: " << (state.primary_graph < state.secondary_graph ? "Да" : "Нет")
+                  << " | A > B: " << (state.primary_graph > state.secondary_graph ? "Да" : "Нет") << "\n";
         const int action = prompt_int("1 - B = A, 2 - очистить A, 0 - ничего", 0);
         if (action == 1)
         {
@@ -227,7 +225,7 @@ namespace
                   << "0. Выход\n";
     }
 
-} // namespace
+}
 
 int main()
 {
