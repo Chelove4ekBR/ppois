@@ -8,14 +8,14 @@ Row format: `Class | number of fields | number of methods | related classes`.
 | AudioOutput | 4 | 6 | — |
 | Benchmark | 5 | 6 | Cpu, Gpu, StorageDrive |
 | Bios | 5 | 5 | — |
-| ByteSize | 1 | 10 | — |
+| ByteSize | 1 | 11 | — |
 | CaseFan | 5 | 5 | — |
-| Chipset | 4 | 4 | — |
-| ClockFrequency | 1 | 8 | — |
+| Chipset | 4 | 3 | — |
+| ClockFrequency | 1 | 9 | — |
 | Computer | 14 | 16 | Benchmark, ByteSize, ComputerCase, ComputerTask, Cpu, GraphicsCard, HardwareDiagnostic, IpAddress, Motherboard, NetworkAdapter, OperatingSystem, PowerSupplyUnit, RamModule, SoundCard, StorageDrive, SystemLogger, UsbHub |
 | ComputerCase | 5 | 5 | CaseFan |
-| ComputerTask | 6 | 5 | ByteSize |
-| Cpu | 8 | 9 | ByteSize, ClockFrequency, CpuCooler, CpuCore, ThermalPaste, ThermalZone |
+| ComputerTask | 6 | 4 | ByteSize |
+| Cpu | 8 | 10 | ByteSize, ClockFrequency, CpuCooler, CpuCore, ThermalPaste, ThermalZone |
 | CpuCooler | 5 | 5 | — |
 | CpuCore | 5 | 5 | ClockFrequency |
 | DeviceDriver | 4 | 5 | — |
@@ -39,7 +39,7 @@ Row format: `Class | number of fields | number of methods | related classes`.
 | PcieBus | 2 | 6 | PcieSlot |
 | PcieSlot | 5 | 5 | — |
 | PowerSupplyUnit | 5 | 6 | — |
-| Process | 6 | 6 | ByteSize |
+| Process | 6 | 7 | ByteSize |
 | ProcessScheduler | 3 | 7 | ByteSize, Process |
 | RaidController | 3 | 5 | ByteSize, StorageDrive |
 | RamModule | 3 | 7 | ByteSize, ClockFrequency, RamStick |
@@ -59,7 +59,7 @@ Row format: `Class | number of fields | number of methods | related classes`.
 | VirtualMemoryManager | 5 | 6 | ByteSize, MemorySegment |
 | Voltage | 1 | 6 | — |
 | Webcam | 5 | 5 | ByteSize |
-| WifiInterface | 4 | 5 | NetworkAdapter |
+| WifiInterface | 4 | 4 | NetworkAdapter |
 
 ### Exceptions (18)
 
@@ -87,8 +87,8 @@ Row format: `Class | number of fields | number of methods | related classes`.
 | Indicator | Value |
 |---|---|
 | Classes | 55 |
-| Fields | 244 |
-| Behaviors | 308 |
-| Associations | 86 |
+| Fields | 255 |
+| Behaviors | 316 |
+| Associations | 81 |
 | Exceptions | 18 |
 | Code Coverage | 98.5% (all 55 classes ≥ 90%) |
