@@ -11,7 +11,6 @@
 namespace
 {
 
-    constexpr std::size_t kMaxSafeBozoSize = 8;
     constexpr int kExitOption = 0;
 
     struct SortingCliState
@@ -127,11 +126,6 @@ namespace
 
     void handle_sort_numbers_bozo(SortingCliState &state)
     {
-        if (state.numbers.size() > kMaxSafeBozoSize)
-        {
-            std::cout << "Для > 8 элементов Bozo sort слишком медленный.\n";
-            return;
-        }
         const int order = prompt_int("Порядок: 1 - по возрастанию, 2 - по убыванию", 1);
         if (order == 2)
         {
@@ -144,27 +138,16 @@ namespace
         print_int_array("После Bozo sort", state.numbers.data(), state.numbers.size());
     }
 
-    void handle_sort_c_array_demo()
-    {
-        int raw_array[] = {9, 2, 7, 1, 5};
-        constexpr std::size_t kArraySize = sizeof(raw_array) / sizeof(raw_array[0]);
-        print_int_array("Исходный массив", raw_array, kArraySize);
-
-        merge_sort(raw_array);
-        print_int_array("После merge_sort(array)", raw_array, kArraySize);
-
-        bozo_sort(raw_array, kArraySize, std::greater<>{});
-        print_int_array("После bozo_sort(array, size, greater)", raw_array, kArraySize);
-    }
-
     void handle_sort_products(SortingCliState &state)
     {
         std::cout << "Критерий сортировки товаров:\n"
                   << "  1. Merge sort по возрастанию цены\n"
                   << "  2. Merge sort по убыванию рейтинга\n"
                   << "  3. Merge sort по названию\n"
-                  << "  4. Bozo sort по умолчанию\n";
-        const int mode = prompt_int("Выберите режим (1-4)", 1);
+                  << "  4. Bozo sort по возрастанию цены\n"
+                  << "  5. Bozo sort по убыванию рейтинга\n"
+                  << "  6. Bozo sort по названию\n";
+        const int mode = prompt_int("Выберите режим (1-6)", 1);
         if (mode == 2)
         {
             merge_sort(state.catalog, Product::compare_by_rating_desc);
@@ -175,12 +158,15 @@ namespace
         }
         else if (mode == 4)
         {
-            if (state.catalog.size() > kMaxSafeBozoSize)
-            {
-                std::cout << "Слишком много товаров для Bozo sort.\n";
-                return;
-            }
-            bozo_sort(state.catalog);
+            bozo_sort(state.catalog, Product::compare_by_price);
+        }
+        else if (mode == 5)
+        {
+            bozo_sort(state.catalog, Product::compare_by_rating_desc);
+        }
+        else if (mode == 6)
+        {
+            bozo_sort(state.catalog, Product::compare_by_name);
         }
         else
         {
@@ -212,13 +198,12 @@ namespace
                   << "2. Ввести новый набор чисел\n"
                   << "3. Отсортировать числа (Merge sort)\n"
                   << "4. Отсортировать числа (Bozo sort)\n"
-                  << "5. Сортировка статического массива\n"
-                  << "6. Отсортировать каталог товаров (Product)\n"
-                  << "7. Добавить товар в каталог\n"
+                  << "5. Отсортировать каталог товаров (Product)\n"
+                  << "6. Добавить товар в каталог\n"
                   << "0. Выход\n";
     }
 
-} // namespace
+}
 
 int main()
 {
@@ -253,13 +238,9 @@ int main()
             }
             else if (choice == 5)
             {
-                handle_sort_c_array_demo();
-            }
-            else if (choice == 6)
-            {
                 handle_sort_products(state);
             }
-            else if (choice == 7)
+            else if (choice == 6)
             {
                 handle_add_product(state);
             }
