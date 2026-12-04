@@ -56,15 +56,11 @@ jobs:
           mkdir -p release
           cp lab3/build/computer_cli release/computer_cli
 
-      - name: Create archive
-        run: |
-          tar -czf lab3-linux.tar.gz -C release .
-
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: lab3-linux
-          path: lab3-linux.tar.gz
+          path: release/computer_cli
 
   release:
     name: Create GitHub Release
@@ -83,10 +79,15 @@ jobs:
           name: lab3-linux
           path: release
 
+      - name: Create archive
+        run: |
+          chmod +x release/computer_cli
+          tar -czf lab3-linux.tar.gz -C release computer_cli
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: lab3-${{ github.run_number }}
           name: Lab 3
           generate_release_notes: true
-          files: release/lab3-linux.tar.gz
+          files: lab3-linux.tar.gz
