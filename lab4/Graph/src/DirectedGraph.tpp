@@ -7,16 +7,12 @@
 #include <stdexcept>
 #include <vector>
 
-// ==================== Internal Nodes ====================
-
 template <typename T>
 DirectedGraph<T>::VertexNode::VertexNode(const T& val) : value(val) {}
 
 template <typename T>
 DirectedGraph<T>::EdgeNode::EdgeNode(VertexNode* source, VertexNode* target)
     : from(source), to(target), value(source->value, target->value) {}
-
-// ==================== ListIterator ====================
 
 template <typename T>
 template <typename Node, typename Value>
@@ -95,8 +91,6 @@ bool DirectedGraph<T>::ListIterator<Node, Value>::operator!=(
     const ListIterator& other) const noexcept {
     return !(*this == other);
 }
-
-// ==================== IncidentIterator ====================
 
 template <typename T>
 template <typename Value, bool IsAdjacent>
@@ -177,8 +171,6 @@ bool DirectedGraph<T>::IncidentIterator<Value, IsAdjacent>::operator!=(
     return !(*this == other);
 }
 
-// ==================== DirectedGraph Core ====================
-
 template <typename T>
 DirectedGraph<T>::DirectedGraph(const DirectedGraph& other) {
     for (const VertexNode& vertex : other.vertices_) {
@@ -235,8 +227,6 @@ void DirectedGraph<T>::clear() noexcept {
     edges_.clear();
     vertices_.clear();
 }
-
-// ==================== Private Helpers ====================
 
 template <typename T>
 typename DirectedGraph<T>::VertexNode* DirectedGraph<T>::find_vertex_node(const T& value) const {
@@ -344,8 +334,6 @@ void DirectedGraph<T>::step_incident_backward(const DirectedGraph* graph, const 
     }
     --it;
 }
-
-// ==================== Queries, Modifiers & Comparisons ====================
 
 template <typename T>
 bool DirectedGraph<T>::has_vertex(const T& value) const {
@@ -551,8 +539,6 @@ bool DirectedGraph<T>::operator>=(const DirectedGraph& other) const {
     return !(*this < other);
 }
 
-// ==================== Iterator Accessors ====================
-
 template <typename T>
 typename DirectedGraph<T>::iterator DirectedGraph<T>::begin() const noexcept {
     return iterator(this, &vertices_, vertices_.begin());
@@ -743,8 +729,6 @@ DirectedGraph<T>::adjacent_vertices_crend(const T& vertex) const {
     return adjacent_vertices_rend(vertex);
 }
 
-// ==================== Text Output ====================
-
 template <typename T>
 std::string DirectedGraph<T>::to_string() const {
     std::ostringstream stream;
@@ -754,8 +738,8 @@ std::string DirectedGraph<T>::to_string() const {
 
 template <typename T>
 std::ostream& operator<<(std::ostream& out, const DirectedGraph<T>& graph) {
-    out << "DirectedGraph(vertices=" << graph.vertex_count()
-        << ", edges=" << graph.edge_count() << ") {\n  Vertices: [";
+    out << "Ориентированный граф (вершин: " << graph.vertex_count()
+        << ", рёбер: " << graph.edge_count() << ")\n  Вершины: [";
     bool first_vertex = true;
     std::for_each(graph.cbegin(), graph.cend(), [&](const T& vertex) {
         if (!first_vertex) {
@@ -764,7 +748,7 @@ std::ostream& operator<<(std::ostream& out, const DirectedGraph<T>& graph) {
         out << vertex;
         first_vertex = false;
     });
-    out << "]\n  Edges: [";
+    out << "]\n  Рёбра: [";
     bool first_edge = true;
     std::for_each(graph.edges_cbegin(), graph.edges_cend(), [&](const std::pair<T, T>& edge) {
         if (!first_edge) {
@@ -773,6 +757,6 @@ std::ostream& operator<<(std::ostream& out, const DirectedGraph<T>& graph) {
         out << edge.first << " -> " << edge.second;
         first_edge = false;
     });
-    out << "]\n}";
+    out << "]";
     return out;
 }

@@ -47,7 +47,7 @@ DirectedGraph<int> build_sample_graph() {
     return graph;
 }
 
-} // namespace
+}
 
 TEST_CASE("DirectedGraph lifecycle: empty, clear, copy and move", "[graph][lifecycle]") {
     DirectedGraph<int> empty_graph;
@@ -301,7 +301,6 @@ TEST_CASE("DirectedGraph incident edge and adjacent vertex iterators", "[graph][
                                   const_graph.incident_edges_crend(1));
         CHECK(all_rev == std::vector<Edge>{Edge{4, 1}, Edge{3, 1}, Edge{1, 1}, Edge{1, 3}, Edge{1, 2}});
 
-        // Vertex with incoming edge only (no outgoing edges)
         graph.add_vertex(5);
         graph.add_edge(2, 5);
         std::vector<Edge> inc_five(graph.incident_edges_begin(5), graph.incident_edges_end(5));
@@ -411,8 +410,8 @@ TEST_CASE("DirectedGraph comparison operators, text output and custom types", "[
     out << graph_d;
     const std::string printed = out.str();
     CHECK(printed == graph_d.to_string());
-    CHECK(printed.find("Vertices: [1, 2]") != std::string::npos);
-    CHECK(printed.find("Edges: [1 -> 2, 2 -> 1]") != std::string::npos);
+    CHECK(printed.find("Вершины: [1, 2]") != std::string::npos);
+    CHECK(printed.find("Рёбра: [1 -> 2, 2 -> 1]") != std::string::npos);
 
     DirectedGraph<RouteNode> route_graph;
     RouteNode minsk{1, "Minsk"};
