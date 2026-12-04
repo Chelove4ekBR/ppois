@@ -11,7 +11,7 @@ namespace {
 constexpr double kComparisonEpsilon = 1e-9;
 constexpr int kMoneyPrecision = 2;
 constexpr int kRatingPrecision = 1;
-} // namespace
+}
 
 Product::Product(uint32_t id, std::string name, double price, double rating)
     : id_(id), name_(std::move(name)), price_(price), rating_(rating) {

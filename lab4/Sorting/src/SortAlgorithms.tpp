@@ -48,7 +48,7 @@ void merge_sort_range(T* data, std::size_t left, std::size_t right, Compare comp
     merge_halves(data, left, mid, right, comp);
 }
 
-} // namespace sorting_detail
+}
 
 template <typename T, typename Compare>
 bool check_sorted(const T* items, std::size_t size, Compare comp) {
